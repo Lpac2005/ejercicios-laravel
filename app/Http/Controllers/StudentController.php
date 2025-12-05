@@ -12,7 +12,8 @@ class StudentController extends Controller
      */
     public function index()
     {
-        //
+        $students = Student::all();
+        return view('students.index', compact('students'));
     }
 
     /**
@@ -20,7 +21,7 @@ class StudentController extends Controller
      */
     public function create()
     {
-        //
+        return view('students.create');
     }
 
     /**
@@ -28,7 +29,19 @@ class StudentController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'nombre' => 'required|string|max:100',
+            'apellido' => 'required|string|max:100',
+            'cedula' => 'required|string|unique:students|max:20',
+            'email' => 'required|email|unique:students',
+            'telefono' => 'required|string|max:15',
+            'carrera' => 'required|string|max:100'
+        ]);
+
+        Student::create($request->all());
+        
+        return redirect()->route('students.index')
+            ->with('success', 'Estudiante creado exitosamente.');
     }
 
     /**
@@ -36,7 +49,7 @@ class StudentController extends Controller
      */
     public function show(Student $student)
     {
-        //
+        return view('students.show', compact('student'));
     }
 
     /**
@@ -44,7 +57,7 @@ class StudentController extends Controller
      */
     public function edit(Student $student)
     {
-        //
+        return view('students.edit', compact('student'));
     }
 
     /**
@@ -52,7 +65,19 @@ class StudentController extends Controller
      */
     public function update(Request $request, Student $student)
     {
-        //
+        $request->validate([
+            'nombre' => 'required|string|max:100',
+            'apellido' => 'required|string|max:100',
+            'cedula' => 'required|string|max:20|unique:students,cedula,' . $student->id,
+            'email' => 'required|email|unique:students,email,' . $student->id,
+            'telefono' => 'required|string|max:15',
+            'carrera' => 'required|string|max:100'
+        ]);
+
+        $student->update($request->all());
+        
+        return redirect()->route('students.index')
+            ->with('success', 'Estudiante actualizado exitosamente.');
     }
 
     /**
@@ -60,6 +85,9 @@ class StudentController extends Controller
      */
     public function destroy(Student $student)
     {
-        //
+        $student->delete();
+        
+        return redirect()->route('students.index')
+            ->with('success', 'Estudiante eliminado exitosamente.');
     }
 }

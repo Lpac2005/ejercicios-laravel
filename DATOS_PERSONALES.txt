@@ -1,0 +1,7 @@
+DATOS_PERSONALES.txt
+ESTUDIANTE: Luis Perez
+CÉDULA DE IDENTIDAD: 30838332
+EXTENSIÓN UNIVERSITARIA: Barinas-Tegnologico Agustin Codazzi
+CARRERA: Informatica
+MATERIA: Programación IV
+FECHA: 04/12/2025
